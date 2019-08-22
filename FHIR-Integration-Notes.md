@@ -20,6 +20,8 @@
 ```
 
 ## Export File Format
+
+```
 {
   "resourceType": "Bundle",
   "type": "collection",
@@ -38,3 +40,4 @@
     }
   ]
 }
+```
