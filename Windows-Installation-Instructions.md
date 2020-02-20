@@ -72,11 +72,21 @@ npm install
 From a command line with the activated python environment and in the directory with the code:
 
 ```
-cd server
+cd clarkproc
 pip install -r requirements.txt
 ```
 
 This can take a little bit.
+
+If you plan on doing any development or building your own installer, you need to run this command as well:
+```
+pip install -r requirements-dev.txt
+```
+
+Finally, go back one directory to get back to the main folder:
+```
+cd ..
+```
 
 ### Get up and running
 From a command line with the activated python environment and in the directory with the code:
@@ -84,3 +94,25 @@ From a command line with the activated python environment and in the directory w
 ```
 npm start
 ```
+
+## Packaging
+Packaging is handled using [PyInstaller](http://www.pyinstaller.org) to bundle the Python engine and [Electron Builder](http://electron.build) to package everything together and build standalone applications and/or installers. Execution of each of these commands can be done using npm scripts.
+
+Bundle the javascript
+```
+npm run build_ui
+```
+Bundle python libraries into standalone binary
+```
+npm run build_server
+```
+Following calls to both `build_server` and `build_ui`, a standalone application can be made using
+```
+npm run build_standalone
+```
+Following calls to both `build_server` and `build_ui`, an installer can be made using
+```
+npm run build_installer
+```
+
+Packages are best built on the native architecture.
